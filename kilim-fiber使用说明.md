@@ -122,7 +122,9 @@ Task class xxx has either not been woven or the classpath is incorrect
 ```
 这份weaving配置的源头和目的地都是war包，也就是直接对打包好的成品war包做字节码增强，这种方式较为推荐，基于前面描述过的原因;  
 
-上面的weaving配置还多出了一个`-i`配置，后面跟着一个正则表达式(java中的正则语法), 这个是`include`的意思，即扫描过程中，只会考虑weaving能被匹配上的class，这能加快weaving效率、同时避免由于classpath引用的不完整性带来的一些无关紧要的错误(注：如class A引用了class B,但class B并不在运行期classpath中，且在程序实际执行过程中永远也不会走到需要加载class B的逻辑上，这时其实class B的不存在是无关紧要的, 但若不限定kilim-fiber的weaving范围的话，很可能就会顺藤摸瓜分析到class B头上，然后抛出ClassNotFound错误, 这其实是没有必要的)
+上面的weaving配置还多出了一个`-i`配置，后面跟着一个正则表达式(java中的正则语法), 这个是`include`的意思，即扫描过程中，只会考虑weaving能被匹配上的class，这能加快weaving效率、同时避免由于classpath引用的不完整性带来的一些无关紧要的错误  
+
+(注：如class A引用了class B,但class B并不在运行期classpath中，且在程序实际执行过程中永远也不会走到需要加载class B的逻辑上，这时其实class B的不存在是无关紧要的, 但若不限定kilim-fiber的weaving范围的话，很可能就会顺藤摸瓜分析到class B头上，然后抛出ClassNotFound错误, 这其实是没有必要的)
 
 # 相对于老kilim库的改进 & bugfixes
 
