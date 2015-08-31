@@ -138,3 +138,14 @@ Task class xxx has either not been woven or the classpath is incorrect
 1. 在对interface的方法做weaving时，原本的kilim会去掉method的abstract修饰符，而不带abstract的interface方法只有jdk1.8才允许，这会导致低版本jdk无法接受该字节码，kilim-fiber已修复
 
 # 常见问题FAQ
+
+1. 抛错：
+```
+############################################################
+Task class xxx has either not been woven or the classpath is incorrect
+############################################################
+```
+1. 抛错：
+```
+Caused by: java.lang.ClassFormatError: Method xxx in class com/test/XxxInvoker has illegal modifiers: 0x1
+```
