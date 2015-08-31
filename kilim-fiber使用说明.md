@@ -124,8 +124,17 @@ Task class xxx has either not been woven or the classpath is incorrect
 
 上面的weaving配置还多出了一个`-i`配置，后面跟着一个正则表达式(java中的正则语法), 这个是`include`的意思，即扫描过程中，只会考虑weaving能被匹配上的class，这能加快weaving效率、同时避免由于classpath引用的不完整性带来的一些无关紧要的错误  
 
-(注：如class A引用了class B,但class B并不在运行期classpath中，且在程序实际执行过程中永远也不会走到需要加载class B的逻辑上，这时其实class B的不存在是无关紧要的, 但若不限定kilim-fiber的weaving范围的话，很可能就会顺藤摸瓜分析到class B头上，然后抛出ClassNotFound错误, 这其实是没有必要的)
+(注：如class A引用了class B,但class B并不在运行期classpath中，且在程序实际执行过程中永远也不会走到需要加载class B的逻辑上，这时其实class B的不存在是无关紧要的, 但若不限定kilim-fiber的weaving范围的话，很可能就会顺藤摸瓜分析到class B头上，然后抛出ClassNotFound错误, 这其实是没有必要的)  
+
+上述对war包进行weaving的插件配置，对jar包也同样适用
 
 # 相对于老kilim库的改进 & bugfixes
+在issues列表中，记录了所有的，kilim-fiber相对于原生的kilim库的改进和bugfix，其中主要的改进点如下：  
+
+1. 直接包含了asm5库到kilim-fiber中，修改了包名前缀，使其不会和用户应用中的asm版本冲突；若不这么做，这种冲突会很常见，因为asm库很常见  
+1. 由于目前kilim的最新代码针对jdk8，因此在字节码分析过程中,会把只有一个方法的interface判断为SAM(single abstract method), 并会为其写入SAM对应的字节码，但这种字节码只能被jdk8识别，这样会导致jdk1.6/1.7无法使用；kilim-fiber已修复该问题，使其可以在jdk1.6/1.7使用
+1. 原本的kilim没有war包/jar包weaving功能，只有针对文件或文件夹的weaving功能，kilim-fiber开发了war/jar weaving功能  
+1. 原本的kilim没有考虑到实际应用中，方法调用链层次可能存在额外的、被cglib等工具生成的额外stack frame的情况，这种情况会导致在应用抛错时，kilim对调用栈祯的校准逻辑出错，甚至栈深度计算错误，引发较严重的问题，kilim-fiber修复了此问题
+1. 在对interface的方法做weaving时，原本的kilim会去掉method的abstract修饰符，而不带abstract的interface方法只有jdk1.8才允许，这会导致低版本jdk无法接受该字节码，kilim-fiber已修复
 
 # 常见问题FAQ
