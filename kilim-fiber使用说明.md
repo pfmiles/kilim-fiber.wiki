@@ -128,6 +128,17 @@ Task class xxx has either not been woven or the classpath is incorrect
 
 上述对war包进行weaving的插件配置，对jar包也同样适用
 
+经过正确配置和编译之后，上述app程序的输出结果应为：
+```
+first run:
+Hello
+before yield
+second run:
+after yield
+World
+```
+即：`before yield`和`after yield`之间，经历了一次fiber yield
+
 # 相对于老kilim库的改进 & bugfixes
 在issues列表中，记录了所有的，kilim-fiber相对于原生的kilim库的改进和bugfix，其中主要的改进点如下：  
 
@@ -139,13 +150,13 @@ Task class xxx has either not been woven or the classpath is incorrect
 
 # 常见问题FAQ
 
-1. 抛错：
+* 抛错：
 ```
 ############################################################
 Task class xxx has either not been woven or the classpath is incorrect
 ############################################################
 ```
-1. 抛错：
+* 抛错：
 ```
 Caused by: java.lang.ClassFormatError: Method xxx in class com/test/XxxInvoker has illegal modifiers: 0x1
 ```
