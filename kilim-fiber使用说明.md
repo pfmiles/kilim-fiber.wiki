@@ -156,7 +156,14 @@ World
 Task class xxx has either not been woven or the classpath is incorrect
 ############################################################
 ```
+这种错误是由于代码未经kilim-fiber做字节码增强导致；  
+只需按照上述使用步骤正确配置weaving插件即可;
+
 * 抛错：
 ```
 Caused by: java.lang.ClassFormatError: Method xxx in class com/test/XxxInvoker has illegal modifiers: 0x1
 ```
+这种错误目前只可能出现在这种情况：  
+使用jdk1.8编译、然后使用小于1.8版本的jvm运行程序时抛出  
+因为1.8的jvm允许interface中的方法不带abstract关键字，但1.8以前的jvm不允许  
+要避免此问题，最好做到“不要使用高版本jdk编译、再用低版本jvm运行”
